@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manara — автомойка и бильярд на Северном Кольце, Алматы</title>
+<meta name="description" content="Комплекс Manara на Северном Кольце шоссе, 32в в Алматы: комплексная мойка от 4 000 ₸, бесконтактная мойка, химчистка салона, полировка кузова, мойка двигателя и грузовиков, бильярдный зал. Ежедневно 08:00–04:00, рейтинг 4,7 в 2ГИС.">
+<link rel="canonical" href="https://pro100site.github.io/manara/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manara — автомойка и бильярд в Алматы">
+<meta property="og:description" content="Мойка от 4 000 ₸ и бильярд до 04:00. Северное Кольцо, 32в · 4,7 в 2ГИС.">
+<meta property="og:url" content="https://pro100site.github.io/manara/">
+<meta property="og:image" content="https://pro100site.github.io/manara/img/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="ru_KZ">
+<meta name="theme-color" content="#0A1410">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+ --bg:#0A1410; --bg2:#0F1E17; --card:#13261D; --card2:#183024;
+ --cream:#F4EFE2; --mut:#A3B5A8; --gold:#D9B45F; --green:#2F7A52;
+ --line:rgba(244,239,226,.13); --r:18px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);
+ font:400 16px/1.62 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+ -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Oswald",Impact,sans-serif;font-weight:600;margin:0;line-height:1.04;
+ letter-spacing:.01em;text-transform:uppercase}
+p{margin:0}
+.wrap{width:min(100% - 32px,1120px);margin:0 auto}
+.sec-k{display:inline-block;font:600 11px/1 "Golos Text",sans-serif;letter-spacing:.2em;
+ text-transform:uppercase;color:var(--gold);margin:0 0 12px;padding-left:26px;position:relative}
+.sec-k::before{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--gold)}
+h2{font-size:clamp(1.75rem,6.6vw,2.7rem)}
+.sec-l{color:var(--mut);margin:12px 0 0;max-width:34em}
+
+/* ---------- шапка ---------- */
+.hd{position:sticky;top:0;z-index:70;background:rgba(10,20,16,.94);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hd-in{display:flex;align-items:center;gap:8px;width:min(100% - 20px,1120px);
+ margin:0 auto;padding:8px 0;min-height:60px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;overflow:hidden}
+.mark{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;
+ background:linear-gradient(145deg,var(--gold),#9E7C33);color:#0A1410;
+ font:700 19px/1 "Oswald",sans-serif}
+.bn{display:block;min-width:0}
+.bn b{display:block;font:600 18px/1.1 "Oswald",sans-serif;letter-spacing:.04em;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn i{display:none;font:500 10px/1 "Golos Text",sans-serif;letter-spacing:.12em;text-transform:uppercase;
+ color:var(--mut);font-style:normal;margin-top:3px}
+.call{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;
+ border-radius:10px;border:1px solid rgba(217,180,95,.45);color:var(--cream);
+ background:rgba(217,180,95,.10);font:600 13px/1 "Golos Text",sans-serif;white-space:nowrap}
+.call .num{display:none}
+.call .ic{width:17px;height:17px;fill:var(--gold)}
+
+/* ---------- герой ---------- */
+.hero{position:relative;padding:28px 0 30px;overflow:hidden;
+ background:radial-gradient(circle at 85% 8%,rgba(47,122,82,.22),transparent 46%)}
+.hero-in{position:relative;display:flex;flex-direction:column;gap:24px}
+.kick{display:inline-block;font:500 11px/1.4 "Golos Text",sans-serif;letter-spacing:.14em;
+ text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.hero h1{font-size:clamp(2.4rem,12vw,4.3rem);line-height:.98}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.lead{color:#CDD9D0;margin-top:14px;font-size:1.02rem;max-width:31em}
+.rate{display:flex;align-items:baseline;gap:10px;margin-top:16px;flex-wrap:wrap}
+.rate b{font:600 34px/1 "Oswald",sans-serif;color:var(--gold)}
+.rate span{font-size:13px;color:var(--mut)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 14px;
+ border-radius:12px;font:600 14px/1.15 "Golos Text",sans-serif;text-align:center;
+ transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--gold);color:#131A0F;box-shadow:0 10px 24px rgba(217,180,95,.18)}
+.btn-g{border:1px solid rgba(244,239,226,.24);color:var(--cream);background:rgba(244,239,226,.04)}
+.hero-note{margin-top:14px;font-size:13px;color:var(--mut)}
+.hero-fig{position:relative;margin:0;border-radius:var(--r);overflow:hidden;
+ border:1px solid var(--line);background:var(--card)}
+.hero-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(10,20,16,.78))}
+.stamp{position:absolute;left:14px;bottom:14px;z-index:2;padding:10px 14px;border-radius:12px;
+ background:rgba(10,20,16,.84);border:1px solid rgba(217,180,95,.45);
+ font:500 11px/1.35 "Golos Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.stamp b{display:block;font:600 22px/1.1 "Oswald",sans-serif;color:var(--gold);
+ letter-spacing:.02em;text-transform:none;margin-top:3px}
+
+/* ---------- факты ---------- */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);padding:6px 0}
+.fa-in{display:grid;grid-template-columns:1fr 1fr}
+.fa-in div{padding:15px 6px;border-right:1px dashed rgba(244,239,226,.14)}
+.fa-in div:nth-child(2n){border-right:0}
+.fa-in div:nth-child(-n+2){border-bottom:1px dashed rgba(244,239,226,.14)}
+.fa-in b{display:block;font:600 27px/1 "Oswald",sans-serif;color:var(--gold)}
+.fa-in span{display:block;margin-top:5px;font-size:12.5px;color:var(--mut);line-height:1.35}
+
+/* ---------- услуги ---------- */
+.svc{padding:40px 0 10px}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+.card{position:relative;padding:18px 16px 16px;border-radius:var(--r);background:var(--card);
+ border:1px solid var(--line);overflow:hidden}
+.card::after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;
+ background:linear-gradient(180deg,var(--gold),rgba(217,180,95,0))}
+.cnum{font:600 11px/1 "Golos Text",sans-serif;letter-spacing:.12em;color:var(--green)}
+.cname{display:block;margin:6px 0 0;font:600 20px/1.2 "Oswald",sans-serif;text-transform:uppercase}
+.cpr{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:6px;
+ background:rgba(217,180,95,.12);border:1px solid rgba(217,180,95,.3);
+ font:600 12.5px/1 "Golos Text",sans-serif;color:var(--gold)}
+.cds{margin:10px 0 0;font-size:14.5px;color:var(--mut)}
+.mnote{margin:16px 0 0;font-size:13.5px;color:var(--mut);border-left:2px solid rgba(217,180,95,.55);padding-left:12px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0}
+.chips li{font:500 12.5px/1 "Golos Text",sans-serif;padding:10px 12px;border-radius:8px;
+ border:1px solid rgba(163,181,168,.28);background:rgba(163,181,168,.06);color:#DCE6DE}
+
+/* ---------- бильярд ---------- */
+.bil{padding:40px 0 34px;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.bil-in{display:flex;flex-direction:column;gap:22px}
+.bil-fig{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.bil-fig img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.bil-copy p{color:#CDD9D0;margin-top:12px}
+.bil-list{list-style:none;margin:16px 0 0;padding:0}
+.bil-list li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.bil-list b{display:block;font:600 15px/1.3 "Golos Text",sans-serif;color:var(--cream);margin-bottom:3px}
+
+/* ---------- галерея ---------- */
+.gal{display:grid;grid-template-columns:1fr;gap:12px;padding:30px 0 6px}
+.gal figure{position:relative;margin:0;border-radius:var(--r);overflow:hidden;
+ border:1px solid var(--line);aspect-ratio:4/3;background:var(--card)}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;
+ background:linear-gradient(180deg,transparent,rgba(10,20,16,.86));font-size:13px;color:#E7EFE8}
+
+/* ---------- отзывы ---------- */
+.revs{padding:34px 0 8px}
+.rev-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.rev{margin:0;padding:18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.rev p{font-size:15px;color:#E8F0E9}
+.rev .who{margin-top:12px}
+.rev cite{font-style:normal;font:600 11.5px/1 "Golos Text",sans-serif;letter-spacing:.12em;
+ text-transform:uppercase;color:var(--green)}
+
+/* ---------- контакты + карта ---------- */
+.cnt{padding:36px 0 40px}
+.cnt-in{display:flex;flex-direction:column;gap:22px}
+.cl{list-style:none;margin:18px 0 0;padding:0}
+.cl li{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.cl .lb{display:block;font:600 10.5px/1 "Golos Text",sans-serif;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--gold);margin-bottom:6px}
+.cl .vl{display:block;font-size:15.5px;color:var(--cream);word-break:break-word}
+.map{height:300px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card2)}
+
+/* ---------- финал ---------- */
+.fin{padding:0 0 96px}
+.fin-in{padding:28px 18px;border-radius:var(--r);border:1px solid rgba(217,180,95,.34);
+ background:radial-gradient(circle at 12% 0%,rgba(47,122,82,.26),transparent 58%),var(--card);
+ text-align:center}
+.fin h2{margin-bottom:12px}
+.fin .cta{max-width:520px;margin:18px auto 0}
+
+/* ---------- подвал ---------- */
+footer.ft{border-top:1px solid var(--line);padding:22px 0 30px;background:var(--bg2)}
+.ft-in{display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--mut)}
+.ft a{color:var(--gold)}
+.made{display:inline-block;font-weight:600}
+
+/* ---------- липкая панель ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:80;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+ padding:8px 10px;background:rgba(10,20,16,.95);border-top:1px solid var(--line);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ transform:translateY(120%);transition:transform .25s ease}
+.sticky.on{transform:none}
+.sticky .btn{min-height:48px;border-radius:10px;font-size:13.5px}
+
+/* ---------- адаптив ---------- */
+@media(min-width:560px){
+ .bn i{display:block}
+ .call .num{display:inline}
+ .svc-grid{grid-template-columns:1fr 1fr}
+ .gal{grid-template-columns:1fr 1fr}
+ .fa-in{grid-template-columns:repeat(4,1fr)}
+ .fa-in div{border-right:1px dashed rgba(244,239,226,.14);border-bottom:0;text-align:center}
+ .fa-in div:nth-child(2n){border-right:1px dashed rgba(244,239,226,.14)}
+ .fa-in div:last-child{border-right:0}
+}
+@media(min-width:900px){
+ .hero{padding:42px 0 46px}
+ .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+ .hero-fig img{aspect-ratio:4/5}
+ .bil-in{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+ .rev-grid{grid-template-columns:repeat(3,1fr)}
+ .cnt-in{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:start}
+ .map{height:420px}
+ .sticky{display:none}
+ .fin{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .btn,.sticky{transition:none}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="#top" aria-label="Manara — к началу страницы">
+      <span class="mark" aria-hidden="true">M</span>
+      <span class="bn"><b>Manara</b><i>комплекс · мойка и бильярд</i></span>
+    </a>
+    <a class="call" href="tel:+77478265166" aria-label="Позвонить: +7 747 826 51 66"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5c.5 0 .9.3 1.1.8l1.3 3c.2.5.1 1-.3 1.4L7.4 9.9c1 2.1 2.7 3.8 4.8 4.8l1.2-1.3c.4-.4.9-.5 1.4-.3l3 1.3c.5.2.8.6.8 1.1v2.4c0 .8-.6 1.5-1.4 1.5C9.2 19.4 4.6 14.8 4.6 7.6c0-.8.7-1.4 1.5-1.4h.5z"/></svg><span class="num">+7 747 826 51 66</span></a>
+  </div>
+</header>
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="kick">Северное Кольцо шоссе, 32в · Алатауский район</span>
+      <h1>Мойка до блеска,<em>бильярд — до четырёх</em></h1>
+      <p class="lead">Комплекс Manara на Северном Кольце: автомойка на четыре машины и бильярдный зал под одной крышей. Оставьте машину на мойке — время пройдёт за партией.</p>
+      <div class="rate"><b>4,7</b><span>314 оценок в 2ГИС</span></div>
+      <div class="cta">
+        <a class="btn btn-p" href="https://wa.me/77478265166?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%20Manara%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8.">Написать в WhatsApp</a>
+        <a class="btn btn-g" href="tel:+77478265166">Позвонить</a>
+      </div>
+      <p class="hero-note">Ежедневно 08:00–04:00 · запись по телефону</p>
+    </div>
+    <figure class="hero-fig">
+      <img src="img/hero.jpg" width="1120" height="840" alt="Бильярдный стол комплекса Manara под тёплыми лампами">
+      <figcaption class="stamp">комплексная мойка<b>от 4 000 ₸</b></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="facts"><div class="wrap fa-in"><div><b>4,7</b><span>в 2ГИС 314 оценок</span></div><div><b>08–04</b><span>ежедневно без выходных</span></div><div><b>4</b><span>машины на постах одновременно</span></div><div><b>QR</b><span>оплата и запись по телефону</span></div></div></section>
+<section class="svc" id="wash">
+  <div class="wrap">
+    <span class="sec-k">Автомойка</span>
+    <h2>Что делаем с машиной</h2>
+    <p class="sec-l">Услуги из карточки 2ГИС. Цену на комплексную мойку называем сразу, на остальное — до начала работ.</p>
+    <div class="svc-grid">
+      <article class="card">
+        <span class="cnum">01</span>
+        <h3 class="cname">Комплексная мойка</h3>
+        <span class="cpr">от 4 000 ₸</span>
+        <p class="cds">Кузов, коврики, сушка и уборка салона — основная услуга комплекса.</p>
+      </article>
+      <article class="card">
+        <span class="cnum">02</span>
+        <h3 class="cname">Бесконтактная мойка</h3>
+        <span class="cpr">уточняйте</span>
+        <p class="cds">Активная пена и вода, без щёток — для свежего лака.</p>
+      </article>
+      <article class="card">
+        <span class="cnum">03</span>
+        <h3 class="cname">Химчистка салона</h3>
+        <span class="cpr">уточняйте</span>
+        <p class="cds">Сиденья, ковры, потолок и обивка — глубоко и аккуратно.</p>
+      </article>
+      <article class="card">
+        <span class="cnum">04</span>
+        <h3 class="cname">Мойка двигателя</h3>
+        <span class="cpr">уточняйте</span>
+        <p class="cds">Подкапотное пространство — отдельной услугой.</p>
+      </article>
+      <article class="card">
+        <span class="cnum">05</span>
+        <h3 class="cname">Полировка кузова</h3>
+        <span class="cpr">уточняйте</span>
+        <p class="cds">Возвращаем лакокрасочному покрытию блеск.</p>
+      </article>
+      <article class="card">
+        <span class="cnum">06</span>
+        <h3 class="cname">Мойка грузовиков</h3>
+        <span class="cpr">уточняйте</span>
+        <p class="cds">Габариты и фургоны — по записи.</p>
+      </article>
+    </div>
+    <p class="mnote">В 2ГИС указана цена только на комплексную мойку. Стоимость остальных услуг подтверждаем по телефону до начала работ.</p>
+    <ul class="chips"><li>До 4 машин</li><li>Возможна запись</li><li>Зал ожидания</li><li>Кофе с собой</li><li>Чай с собой</li><li>Wi-Fi для клиентов</li><li>Оплата по QR-коду</li><li>Замена масла</li></ul>
+  </div>
+</section>
+<section class="bil" id="billiards">
+  <div class="wrap bil-in">
+    <figure class="bil-fig">
+      <img src="img/lounge.jpg" width="760" height="570" alt="Зал бильярдного клуба Manara: диван, чайный стол и кии на стене">
+    </figure>
+    <div class="bil-copy">
+      <span class="sec-k">Бильярд</span>
+      <h2>Партия, пока моют машину</h2>
+      <p>В комплексе работает бильярдный зал: столы, кухня и бар. Гости в отзывах отмечают хорошие столы и обстановку. Машину можно оставить на мойке и вернуться к столу.</p>
+      <p>Стоимость игры на столах и кухни в 2ГИС не указана — уточняйте по телефону или в WhatsApp до визита.</p>
+      <ul class="bil-list">
+        <li><b>Бильярдные столы</b>Партия на время мойки или на весь вечер.</li>
+        <li><b>Кухня и бар</b>Перекусить и выпить чай, пока машина на постах.</li>
+        <li><b>Зал ожидания</b>Кофе и чай с собой, Wi-Fi для клиентов.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="wrap">
+  <div class="gal">
+    <figure><img src="img/wash.jpg" width="760" height="570" alt="Автомойка Manara: тёмный внедорожник в пене под тёплым светом"><figcaption>Комплексная мойка: пена, вода, сушка</figcaption></figure>
+    <figure><img src="img/foam.jpg" width="760" height="570" alt="Пена стекает по капоту чёрной машины"><figcaption>Бесконтактная мойка кузова</figcaption></figure>
+  </div>
+</section>
+<section class="revs" id="reviews">
+  <div class="wrap">
+    <span class="sec-k">Отзывы</span>
+    <h2>Что пишут в 2ГИС</h2>
+    <div class="rev-grid">
+      <blockquote class="rev"><p>«Отличная мойка, сам хозяин всегда на месте контролирует процесс и всех сотрудников.»</p><footer class="who"><cite>Гость из 2ГИС</cite></footer></blockquote>
+      <blockquote class="rev"><p>«Машину помыли качественно и быстро, без разводов. Персонал вежливый, всё сделали аккуратно.»</p><footer class="who"><cite>Гость из 2ГИС</cite></footer></blockquote>
+      <blockquote class="rev"><p>«Хорошие столы, обстановка кайф. Можно оставить машину на мойку и сыграть партию.»</p><footer class="who"><cite>Гость из 2ГИС</cite></footer></blockquote>
+    </div>
+  </div>
+</section>
+<section class="cnt" id="contacts">
+  <div class="wrap cnt-in">
+    <div class="cnt-copy">
+      <span class="sec-k">Контакты</span>
+      <h2>Северное Кольцо, 32в</h2>
+      <ul class="cl">
+        <li><span class="lb">Адрес</span><span class="vl">Северное Кольцо шоссе, 32в, 1 этаж<br>Ожет микрорайон, Алатауский район, Алматы, 050024</span></li>
+        <li><span class="lb">Телефон</span><a class="vl" href="tel:+77478265166">+7 747 826 51 66</a></li>
+        <li><span class="lb">WhatsApp</span><a class="vl" href="https://wa.me/77478265166?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%20Manara%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8.">+7 747 826 51 66</a></li>
+        <li><span class="lb">Часы работы</span><span class="vl">Ежедневно, 08:00–04:00</span></li>
+        <li><span class="lb">Оплата</span><span class="vl">Наличные, QR-код</span></li>
+        <li><span class="lb">Бильярд</span><span class="vl">Столы, кухня и бар — в том же здании</span></li>
+      </ul>
+      <div class="cta">
+        <a class="btn btn-p" href="https://wa.me/77478265166?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%20Manara%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8.">Написать в WhatsApp</a>
+        <a class="btn btn-g" href="https://2gis.kz/almaty/firm/70000001033247690" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+      </div>
+    </div>
+    <div class="map" id="map" aria-label="Карта: Северное Кольцо шоссе, 32в, Алматы"></div>
+  </div>
+</section>
+<section class="fin">
+  <div class="wrap fin-in">
+    <h2>Машина на мойке — партия на столе</h2>
+    <p class="sec-l" style="margin:0 auto">Напишите в WhatsApp или позвоните: подскажем свободное время, назовём цену и подберём стол.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="https://wa.me/77478265166?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%20Manara%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8.">Написать в WhatsApp</a>
+      <a class="btn btn-g" href="tel:+77478265166">Позвонить</a>
+    </div>
+  </div>
+</section>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <span>Manara — автомойка и бильярд · Северное Кольцо шоссе, 32в, Алматы · ежедневно 08:00–04:00</span>
+    <span><a class="made" href="https://fntai.org" target="_blank" rel="noopener">Сайт сделан бесплатно · FNT AI</a></span>
+  </div>
+</footer>
+<div class="sticky" id="sticky">
+  <a class="btn btn-p" href="https://wa.me/77478265166?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%20Manara%20%E2%80%94%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%20%D0%B8%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BC%D0%BE%D0%B9%D0%BA%D0%B8.">WhatsApp</a>
+  <a class="btn btn-g" href="tel:+77478265166">Позвонить</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var el = document.getElementById('map');
+  if(!el || !window.L) return;
+  try {
+    var m = L.map('map', {scrollWheelZoom:false, attributionControl:false}).setView([43.311624, 76.899096], 16);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19}).addTo(m);
+    var ic = L.divIcon({className:'pin', html:'<span></span>', iconSize:[18,18], iconAnchor:[9,9]});
+    L.marker([43.311624, 76.899096], {icon: ic}).addTo(m).bindPopup('Manara — Северное Кольцо, 32в');
+    setTimeout(function(){ m.invalidateSize(); }, 600);
+    window.addEventListener('load', function(){ setTimeout(function(){ m.invalidateSize(); }, 400); });
+  } catch(e) {}
+})();
+</script>
+<style>
+.pin span{display:block;width:18px;height:18px;border-radius:50%;background:#D9B45F;border:3px solid #0A1410;box-shadow:0 0 0 2px rgba(217,180,95,.55)}
+.leaflet-container{background:#13261D;font-family:Golos Text,sans-serif}
+</style>
+
+<script>
+(function(){
+  var bar = document.getElementById('sticky');
+  function upd(){
+    if(!bar) return;
+    if(window.scrollY > window.innerHeight*0.7) bar.classList.add('on');
+    else bar.classList.remove('on');
+  }
+  upd();
+  window.addEventListener('scroll', upd, {passive:true});
+})();
+</script>
+<style>
+.lng-wrap{display:flex;justify-content:center;flex:1 1 auto;min-width:0;padding:0 8px}
+.lng{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px;
+  background:rgba(10,14,20,.55);border-radius:999px;backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.lng button{display:flex;align-items:center;gap:5px;border:0;cursor:pointer;padding:4px 8px;
+  border-radius:999px;background:transparent;color:#fff;font:600 11px/1 system-ui,sans-serif;
+  letter-spacing:.04em;opacity:.75;transition:background .15s,opacity .15s}
+.lng button.on{background:#fff;color:#0B1220;opacity:1}
+.lng svg{width:16px;height:11px;border-radius:2px;display:block}
+@media(max-width:520px){.lng button{padding:3px 6px;font-size:10px}.lng b{display:none}.lng-wrap{padding:0 4px}}
+</style>
+<script>
+(function(){
+  var DICT = {"Manara — автомойка и бильярд на Северном Кольце, Алматы": "Manara — Солтүстік Сақинадағы автожуу және бильярд, Алматы", "комплекс · мойка и бильярд": "кешен · жуу және бильярд", "Северное Кольцо шоссе, 32в · Алатауский район": "Солтүстік Сақина тас жолы, 32в · Алатау ауданы", "Мойка до блеска,": "Жуу — жылтырап,", "бильярд — до четырёх": "бильярд — төртке дейін", "Комплекс Manara на Северном Кольце: автомойка на четыре машины и бильярдный зал под одной крышей. Оставьте машину на мойке — время пройдёт за партией.": "Солтүстік Сақинадағы Manara кешені: төрт көлікке арналған автожуу және бильярд залы бір шаңырақ астында. Көлікті жууға қалдырыңыз — уақыт ойын үстінде өтеді.", "314 оценок в 2ГИС": "2ГИС-те 314 баға", "Написать в WhatsApp": "WhatsApp-қа жазу", "Позвонить": "Қоңырау шалу", "Ежедневно 08:00–04:00 · запись по телефону": "Күн сайын 08:00–04:00 · телефонмен жазылу", "комплексная мойка": "кешенді жуу", "от 4 000 ₸": "4 000 ₸-ден", "в 2ГИС 314 оценок": "2ГИС-те 314 баға", "ежедневно без выходных": "күн сайын демалыссыз", "машины на постах одновременно": "көлік бір мезгілде бекеттерде", "оплата и запись по телефону": "төлем және телефонмен жазылу", "Автомойка": "Автожуу", "Что делаем с машиной": "Көлікпен не істейміз", "Услуги из карточки 2ГИС. Цену на комплексную мойку называем сразу, на остальное — до начала работ.": "2ГИС карточкасындағы қызметтер. Кешенді жуудың бағасын бірден айтамыз, қалғанын — жұмыс басталғанға дейін.", "Комплексная мойка": "Кешенді жуу", "Кузов, коврики, сушка и уборка салона — основная услуга комплекса.": "Кузов, кілемшелер, кептіру және салонды жинау — кешеннің негізгі қызметі.", "Бесконтактная мойка": "Байланыссыз жуу", "уточняйте": "нақтылаңыз", "Активная пена и вода, без щёток — для свежего лака.": "Белсенді көбік пен су, щеткасыз — жаңа лак үшін.", "Химчистка салона": "Салонды химиялық тазалау", "Сиденья, ковры, потолок и обивка — глубоко и аккуратно.": "Отырғыштар, кілемдер, төбе және қаптама — терең әрі ұқыпты.", "Мойка двигателя": "Қозғалтқышты жуу", "Подкапотное пространство — отдельной услугой.": "Мотор асты кеңістігі — жеке қызмет.", "Полировка кузова": "Кузовты жылтырату", "Возвращаем лакокрасочному покрытию блеск.": "Лак-бояу жабынына жылтырлық қайтарамыз.", "Мойка грузовиков": "Жүк көліктерін жуу", "Габариты и фургоны — по записи.": "Габаритті және фургондар — жазылу бойынша.", "В 2ГИС указана цена только на комплексную мойку. Стоимость остальных услуг подтверждаем по телефону до начала работ.": "2ГИС-те тек кешенді жуудың бағасы көрсетілген. Қалған қызметтердің құнын жұмыс басталғанға дейін телефонмен нақтылаймыз.", "До 4 машин": "4 көлікке дейін", "Возможна запись": "Жазылуға болады", "Зал ожидания": "Күту залы", "Кофе с собой": "Кофені өзіңізбен", "Чай с собой": "Шайды өзіңізбен", "Wi-Fi для клиентов": "Клиенттерге Wi-Fi", "Оплата по QR-коду": "QR-код арқылы төлем", "Замена масла": "Майды ауыстыру", "Бильярд": "Бильярд", "Партия, пока моют машину": "Көлік жуылып жатқанда — бір партия", "В комплексе работает бильярдный зал: столы, кухня и бар. Гости в отзывах отмечают хорошие столы и обстановку. Машину можно оставить на мойке и вернуться к столу.": "Кешенде бильярд залы бар: үстелдер, асхана және бар. Қонақтар пікірлерінде жақсы үстелдер мен атмосфераны атап өтеді. Көлікті жууға қалдырып, үстелге қайта оралуға болады.", "Стоимость игры на столах и кухни в 2ГИС не указана — уточняйте по телефону или в WhatsApp до визита.": "Үстелдердегі ойын мен асхананың құны 2ГИС-те көрсетілмеген — келу алдында телефонмен немесе WhatsApp-та нақтылаңыз.", "Бильярдные столы": "Бильярд үстелдері", "Партия на время мойки или на весь вечер.": "Жуу уақытына немесе бүкіл кешке бір партия.", "Кухня и бар": "Асхана және бар", "Перекусить и выпить чай, пока машина на постах.": "Көлік бекетте тұрғанда жеңіл тамақтанып, шай ішу.", "Кофе и чай с собой, Wi-Fi для клиентов.": "Кофе мен шай өзіңізбен, клиенттерге Wi-Fi.", "Комплексная мойка: пена, вода, сушка": "Кешенді жуу: көбік, су, кептіру", "Бесконтактная мойка кузова": "Кузовты байланыссыз жуу", "Отзывы": "Пікірлер", "Что пишут в 2ГИС": "2ГИС-те не жазады", "«Отличная мойка, сам хозяин всегда на месте контролирует процесс и всех сотрудников.»": "«Керемет жуу, қожайынның өзі әрқашан орнында, процесті және барлық қызметкерді бақылайды.»", "Гость из 2ГИС": "2ГИС қонағы", "«Машину помыли качественно и быстро, без разводов. Персонал вежливый, всё сделали аккуратно.»": "«Көлікті сапалы әрі жылдам жуды, із қалмады. Қызметкерлер сыпайы, бәрін ұқыпты жасады.»", "«Хорошие столы, обстановка кайф. Можно оставить машину на мойку и сыграть партию.»": "«Үстелдер жақсы, атмосфера керемет. Көлікті жууға қалдырып, партия ойнауға болады.»", "Контакты": "Контактілер", "Северное Кольцо, 32в": "Солтүстік Сақина, 32в", "Адрес": "Мекенжай", "Северное Кольцо шоссе, 32в, 1 этаж": "Солтүстік Сақина тас жолы, 32в, 1 қабат", "Ожет микрорайон, Алатауский район, Алматы, 050024": "Өжет ықшамауданы, Алатау ауданы, Алматы, 050024", "Телефон": "Телефон", "Часы работы": "Жұмыс уақыты", "Ежедневно, 08:00–04:00": "Күн сайын, 08:00–04:00", "Оплата": "Төлем", "Наличные, QR-код": "Қолма-қол, QR-код", "Столы, кухня и бар — в том же здании": "Үстелдер, асхана және бар — сол ғимаратта", "Открыть в 2ГИС": "2ГИС-те ашу", "Машина на мойке — партия на столе": "Көлік жууда — үстелде партия", "Напишите в WhatsApp или позвоните: подскажем свободное время, назовём цену и подберём стол.": "WhatsApp-қа жазыңыз немесе қоңырау шалыңыз: бос уақытты айтып, бағасын атап, үстел таңдаймыз.", "Manara — автомойка и бильярд · Северное Кольцо шоссе, 32в, Алматы · ежедневно 08:00–04:00": "Manara — автожуу және бильярд · Солтүстік Сақина тас жолы, 32в, Алматы · күн сайын 08:00–04:00", "Сайт сделан бесплатно · FNT AI": "Сайт тегін жасалды · FNT AI", "Manara — к началу страницы": "Manara — беттің басына", "Позвонить: +7 747 826 51 66": "Қоңырау шалу: +7 747 826 51 66", "Бильярдный стол комплекса Manara под тёплыми лампами": "Manara кешенінің жылы шамдар астындағы бильярд үстелі", "Зал бильярдного клуба Manara: диван, чайный стол и кии на стене": "Manara бильярд клубының залы: диван, шай үстелі және қабырғадағы кийлер", "Автомойка Manara: тёмный внедорожник в пене под тёплым светом": "Manara автожууы: жылы жарықтағы көбікке оранған қара внедорожник", "Пена стекает по капоту чёрной машины": "Қара көліктің капотымен көбік ағып түседі", "Карта: Северное Кольцо шоссе, 32в, Алматы": "Карта: Солтүстік Сақина тас жолы, 32в, Алматы"};
+  var DEFAULT = 'kk';
+  var KEY = 'prosite_lang';
+  var root = document.documentElement;
+  var TITLE0 = document.title;
+
+  function walk(node, cb){
+    if (node.nodeType === 3) { cb(node); return; }
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'SCRIPT' || node.tagName === 'STYLE' || node.tagName === 'TEXTAREA') return;
+    if (node.classList && node.classList.contains('lng')) return;
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], cb);
+  }
+  function swapAttr(el, name){
+    var v = el.getAttribute(name);
+    if (!v) return;
+    if (el.getAttribute('data-orig-' + name) === null) el.setAttribute('data-orig-' + name, v);
+    var key = v.trim();
+    if (DICT[key]) el.setAttribute(name, v.replace(key, DICT[key]));
+    else {
+      var orig = el.getAttribute('data-orig-' + name);
+      if (orig) el.setAttribute(name, orig);
+    }
+  }
+  function translate(){
+    walk(document.body, function (t) {
+      var v = t.nodeValue;
+      if (!v || !v.trim()) return;
+      if (t.__ru === undefined) t.__ru = v;
+      var key = v.trim();
+      if (DICT[key]) {
+        var pre = v.slice(0, v.indexOf(key));
+        var post = v.slice(v.indexOf(key) + key.length);
+        t.nodeValue = pre + DICT[key] + post;
+      } else {
+        t.nodeValue = t.__ru;
+      }
+    });
+    ['alt','aria-label','title','placeholder'].forEach(function (a) {
+      document.querySelectorAll('[' + a + ']').forEach(function (el) { swapAttr(el, a); });
+    });
+    document.title = DICT[document.title.trim()] || TITLE0;
+  }
+  function setLang(lang){
+    var kk = lang === 'kk';
+    if (kk) translate();
+    else walk(document.body, function (t) { if (t.__ru !== undefined) t.nodeValue = t.__ru; });
+    if (!kk) {
+      document.title = TITLE0;
+      ['alt','aria-label','title','placeholder'].forEach(function (a) {
+        document.querySelectorAll('[' + a + ']').forEach(function (el) {
+          var o = el.getAttribute('data-orig-' + a);
+          if (o) el.setAttribute(a, o);
+        });
+      });
+    }
+    root.setAttribute('lang', kk ? 'kk' : 'ru');
+    document.querySelectorAll('.lng button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+
+  var sw = document.createElement('div');
+  sw.className = 'lng';
+  sw.setAttribute('role', 'group');
+  sw.setAttribute('aria-label', 'Тіл / Язык');
+  sw.innerHTML = '<button type="button" data-lang="kk">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"11\" fill=\"#00AFCA\"/><circle cx=\"8\" cy=\"5.5\" r=\"2.2\" fill=\"#FEC50C\"/><circle cx=\"8\" cy=\"5.5\" r=\"1\" fill=\"#00AFCA\"/><path d=\"M2.4 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/><path d=\"M10 5.5c1.2-1.1 2.4-1.1 3.6 0-1.2 1.1-2.4 1.1-3.6 0z\" fill=\"#FEC50C\"/></svg>" + '<b>KZ</b></button>' +
+                 '<button type="button" data-lang="ru">' + "<svg viewBox=\"0 0 16 11\" width=\"16\" height=\"11\" aria-hidden=\"true\"><rect width=\"16\" height=\"3.67\" fill=\"#fff\"/><rect y=\"3.67\" width=\"16\" height=\"3.67\" fill=\"#0039A6\"/><rect y=\"7.34\" width=\"16\" height=\"3.66\" fill=\"#D52B1E\"/></svg>" + '<b>RU</b></button>';
+  var bar = document.createElement('div');
+  bar.className = 'lng-wrap';
+  bar.appendChild(sw);
+  var hdBox = document.querySelector('header .hd-in') || document.querySelector('header .wrap') || document.querySelector('header');
+  if (hdBox) {
+    var tel = hdBox.querySelector('a[href^="tel:"], .hd-tel, .tel');
+    if (tel && tel.parentNode === hdBox) hdBox.insertBefore(bar, tel);
+    else hdBox.appendChild(bar);
+  } else {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  sw.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    setLang(b.getAttribute('data-lang'));
+  });
+
+  var lang = DEFAULT;
+  try { lang = localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
